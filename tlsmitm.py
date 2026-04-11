@@ -100,7 +100,6 @@ class TLSServer:
 
         if not os.path.exists(mitmconn.get_alt_cert_chain_path()):
             fullchain = get_server_cert_chain(ori_ip, ori_port, sni)
-            # print("syxdbg", ori_ip, test_id)
             mitmconn.fullchain = fullchain
             tmp, servercert, serverkey = test_case[test_id][1](hostname, self.root_cert, self.root_key, mitmconn)
         else:

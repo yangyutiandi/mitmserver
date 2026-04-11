@@ -160,7 +160,6 @@ class HTTPMessage:
         # 构建完整头部
         headers_str = "\r\n".join(header_lines) + "\r\n\r\n"
         headers_bytes = headers_str.encode('ascii', errors='ignore')
-        # print("syxdbg", "mod_header", headers_bytes)
         return headers_bytes
 
     def _build_fixed_length_message(self, new_body_raw: bytes) -> bytes:
@@ -490,8 +489,6 @@ class HTTPParser:
 
                     i = chunk_size_end + 2  # 跳过 \r\n
                 except ValueError as e:
-                    print("syxdbg", "value error", e)
-                    print("syxdbg", self.headers)
                     return False
 
             else:
@@ -511,8 +508,7 @@ class HTTPParser:
                 chunk_data = buffer[i:i + chunk_size]
                 i += chunk_size
                 if buffer[i: i+2] != b'\r\n':
-                    print("syxdbg chunck content error", chunk_size, buffer[i:i + 2])
-                    print("syxdbg", self.headers)
+                    pass
 
                 i +=  2  # 进入下一个块
                 self.chunk_body.append(chunk_data)
@@ -658,10 +654,7 @@ class MitmHttp:
                         plaintext, body_raw = app_proto.process_client(http_message.body_raw, self)
                     else:
                         plaintext, body_raw = app_proto.process_server(http_message.body_raw, self)
-                    # print("syxdbg","ori_data", data.hex())
-                    # print("syxdbg", "ori_header", http_message.header_raw + b'\r\n\r\n')
                     data = http_message.get_http_message(body_raw)
-                    # print("syxdbg", "mod_data", data.hex())
                     if plaintext:
                         show = header + plaintext
                     else:

@@ -197,7 +197,6 @@ def handle_tls_mitm(sockets, down_ssl, up_ssl, app_protos, mitmconn):
             continue
         except ssl.SSLError as e:
             print(f"[{datetime.now()}, {mitmconn.conn_id}] SSL错误: {e}")
-            print(f"syxdbg: {mitmconn.conn_id}, {mitmconn.sip}:{mitmconn.sport} -> {mitmconn.dip}:{mitmconn.dport}, hostname:{mitmconn.hostname}")
             break
         except BreakOuterLoop:
             # 正常退出循环
